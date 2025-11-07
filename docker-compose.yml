@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: users_db
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./init-sql:/docker-entrypoint-initdb.d
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -prootpass -h localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  users-service:
+    build: ./users-service
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: users_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "4001:4001"
+
+  products-service:
+    build: ./products-service
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: products_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "4002:4002"
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_USERS_API: http://ip:4001
+      VITE_PRODUCTS_API: http://ip:4002
+    ports:
+      - "3000:5173"
+    depends_on:
+      - users-service
+      - products-service
+
+volumes:
+  db-data:
+

@@ -1,0 +1,5 @@
+Changer l'ip public en localhost ou en ton ip
+fichier 
+- docker-compose
+- .env.exemple
+- frontend/src/components/Users.jsx , frontend/src/components/Products.jsx

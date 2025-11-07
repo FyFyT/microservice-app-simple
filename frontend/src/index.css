@@ -1,0 +1,11 @@
+/* Import Tailwind via CDN pour simplicité */
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
+
+/* Reset simple et full height */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #f9fafb; /* gris clair de fond */
+}
+
